@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: skyops-agent-config
+  namespace: skyops
+  labels:
+    app.kubernetes.io/name: skyops-agent
+    app.kubernetes.io/part-of: skyops
+data:
+  SKYOPS_CLUSTER_NAME: ""
+  SKYOPS_SERVER_URL: ""
+  SKYOPS_LOG_LEVEL: "info"

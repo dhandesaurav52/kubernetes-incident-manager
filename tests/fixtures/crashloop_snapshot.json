@@ -1,0 +1,24 @@
+{
+  "pods": [
+    {
+      "metadata": {"namespace": "payments", "name": "worker-1", "uid": "pod-uid-2"},
+      "spec": {"containers": [{"name": "worker", "image": "example/worker:1.2.3"}]},
+      "status": {
+        "phase": "Running",
+        "containerStatuses": [
+          {
+            "name": "worker",
+            "image": "example/worker:1.2.3",
+            "restartCount": 8,
+            "state": {"waiting": {"reason": "CrashLoopBackOff", "message": "back-off 5m0s restarting failed container=worker"}},
+            "lastState": {"terminated": {"reason": "Error", "exitCode": 1}}
+          }
+        ]
+      }
+    }
+  ],
+  "events": [{"type": "Warning", "reason": "BackOff", "message": "Back-off restarting failed container", "count": 8, "involvedObject": {"kind": "Pod", "namespace": "payments", "name": "worker-1", "uid": "pod-uid-2"}}],
+  "deployments": [],
+  "nodes": [],
+  "logs": {"payments/worker-1/worker": "starting\npassword=super-secret\nconnection refused"}
+}
