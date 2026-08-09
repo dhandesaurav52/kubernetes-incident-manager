@@ -104,8 +104,9 @@ Production manifests use `ghcr.io/skyops/skyops-agent:0.1.0` and `imagePullPolic
 
 ## Limitations
 
-- The SkyOps Server and Web UI are not implemented in this checkout.
-- The installer cannot complete registration unless `SKYOPS_SERVER_URL` points to a real SkyOps Server that accepts `SKYOPS_AGENT_TOKEN`.
+- The SkyOps Server exists as a lightweight Python demo service, but no production server container/deployment is included.
+- The Web UI is a minimal static remediation-safety page, not a full incident console.
+- The installer cannot complete real cluster registration because the cluster registration API and live Kubernetes collector are not implemented yet.
 - Health probes assume the future agent image exposes `/healthz` and `/readyz` on port `8080`; keep the manifest and agent implementation in sync.
 - No Helm chart is provided because static Kustomize manifests are simpler and sufficient for the current repository shape.
 
