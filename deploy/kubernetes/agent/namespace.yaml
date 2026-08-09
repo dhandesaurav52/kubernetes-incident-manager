@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: skyops
+  labels:
+    app.kubernetes.io/name: skyops
+    app.kubernetes.io/part-of: skyops

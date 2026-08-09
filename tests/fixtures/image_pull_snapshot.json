@@ -1,0 +1,60 @@
+{
+  "pods": [
+    {
+      "metadata": {
+        "namespace": "shop",
+        "name": "api-7d9f9c9c9b-bad",
+        "uid": "pod-uid-1",
+        "ownerReferences": [{"kind": "ReplicaSet", "name": "api-7d9f9c9c9b", "uid": "rs-uid-1"}]
+      },
+      "spec": {
+        "nodeName": "worker-a",
+        "containers": [
+          {
+            "name": "api",
+            "image": "example/image:bad-tag",
+            "envFrom": [{"secretRef": {"name": "registry-credentials"}}],
+            "env": [{"name": "CONFIG", "valueFrom": {"configMapKeyRef": {"name": "api-config", "key": "mode"}}}]
+          }
+        ]
+      },
+      "status": {
+        "phase": "Pending",
+        "conditions": [{"type": "Ready", "status": "False", "reason": "ContainersNotReady", "message": "containers with unready status: [api]"}],
+        "containerStatuses": [
+          {
+            "name": "api",
+            "image": "example/image:bad-tag",
+            "restartCount": 0,
+            "state": {"waiting": {"reason": "ImagePullBackOff", "message": "Back-off pulling image example/image:bad-tag"}}
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "Warning",
+      "reason": "Failed",
+      "message": "Failed to pull image \"example/image:bad-tag\": manifest unknown",
+      "count": 3,
+      "involvedObject": {"kind": "Pod", "namespace": "shop", "name": "api-7d9f9c9c9b-bad", "uid": "pod-uid-1"}
+    },
+    {
+      "type": "Warning",
+      "reason": "BackOff",
+      "message": "Back-off pulling image \"example/image:bad-tag\"",
+      "count": 2,
+      "involvedObject": {"kind": "Pod", "namespace": "shop", "name": "api-7d9f9c9c9b-bad", "uid": "pod-uid-1"}
+    }
+  ],
+  "deployments": [
+    {
+      "metadata": {"namespace": "shop", "name": "api", "uid": "deploy-uid-1"},
+      "spec": {"replicas": 3},
+      "status": {"availableReplicas": 2, "unavailableReplicas": 1, "conditions": [{"type": "Available", "status": "False", "reason": "MinimumReplicasUnavailable"}]}
+    }
+  ],
+  "nodes": [],
+  "logs": {}
+}
