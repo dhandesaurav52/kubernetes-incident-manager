@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyOps Incident Remediation</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5; color: #172033; }
+    .flow { display: grid; gap: .75rem; max-width: 760px; }
+    .step { border: 1px solid #d7deea; border-radius: 10px; padding: 1rem; background: #f8fafc; }
+    .danger { border-color: #b42318; background: #fff4f2; }
+    .badge { display: inline-block; border-radius: 999px; padding: .2rem .55rem; font-weight: 700; font-size: .8rem; }
+    .risk { background: #ffe4e0; color: #8a1f11; }
+    code { background: #eef2f7; padding: .1rem .25rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>SkyOps Safe Remediation Workflow</h1>
+  <p>SkyOps does not execute autonomous remediation. An operator must review the diagnosis, inspect the dry-run plan, and explicitly approve before execution.</p>
+  <section class="flow" aria-label="Safe remediation workflow">
+    <article class="step"><h2>Problem</h2><p>Review the incident class, severity, current state, and affected Kubernetes resources.</p></article>
+    <article class="step"><h2>Diagnosis</h2><p>Review deterministic evidence: Pod state, container state, events, owner references, Deployment/Node conditions, metadata-only ConfigMap/Secret references, and redacted logs.</p></article>
+    <article class="step"><h2>Recommended fix</h2><p>Review the proposed action, target resource, expected outcome, and supporting evidence.</p></article>
+    <article class="step danger"><h2>Risk</h2><p><span class="badge risk">Requires approval</span> Mutations are limited to approved safe Deployment actions. SkyOps never modifies Secrets, RBAC, NetworkPolicies, or cluster-wide configuration in this workflow.</p></article>
+    <article class="step"><h2>Dry run</h2><p>Call <code>POST /api/remediations/{id}/dry-run</code> to see exactly what SkyOps would change before approval.</p></article>
+    <article class="step danger"><h2>Approve</h2><p>An operator identity is required in <code>X-SkyOps-Operator</code>. Rejected remediations cannot be executed.</p></article>
+    <article class="step danger"><h2>Execute</h2><p>Execution is idempotent. Duplicate execution requests for an already successful remediation return the stored result instead of repeating the mutation.</p></article>
+    <article class="step"><h2>Verification</h2><p>SkyOps records verification separately. A successful Kubernetes mutation does not automatically mean the incident recovered.</p></article>
+  </section>
+</body>
+</html>
